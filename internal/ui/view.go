@@ -150,21 +150,20 @@ func (a *App) register(id control, r rect, action func()) {
 }
 
 func (a *App) drawHeader(c *canvas, x, y, width int, wide bool, v view) int {
-	c.soft(x, y, 7, 3, func(col, _ int) tcell.Color {
-		return mix(mix(colPink3, colAccent, 0.14), mix(colLav3, colLav, 0.14), float64(col-x)/6)
-	})
-	c.textCenter(x+1, y+1, 5, "🌸", fg(colPink))
+	c.drawCat(x, y)
 
-	textX := x + 9
+	const indent = catWidth + 3
+	textX := x + indent
 	logo := pixelLines("cutekit proxy")
-	if textWidth(logo[0]) <= width-9 {
+	if textWidth(logo[0]) <= width-indent {
 		for i, line := range logo {
-			c.text(textX, y+i, line, fg(colPink), width-9)
+			c.text(textX, y+i, line, fg(colPink), width-indent)
 		}
 	} else {
-		c.text(textX, y+1, "cutekit proxy", bold(colPink), width-9)
+		c.text(textX, y+1, "cutekit proxy", bold(colPink), width-indent)
 	}
-	c.text(textX, y+3, "proxy dashboard · v"+version, fg(colDim), width-9)
+	c.text(textX, y+3, "proxy dashboard · v"+version, fg(colDim), width-indent)
+	c.text(textX, y+4, "Discord: 77tess_", fg(colSoft), width-indent)
 
 	type chip struct {
 		label string
@@ -195,7 +194,7 @@ func (a *App) drawHeader(c *canvas, x, y, width int, wide bool, v view) int {
 	total += gap * (len(chips) - 1)
 	cx, cy := x+width-total, y
 	if !wide {
-		cx, cy = x, y+5
+		cx, cy = x, y+6
 	}
 	for _, ch := range chips {
 		w := textWidth(ch.label) + 6
@@ -205,7 +204,7 @@ func (a *App) drawHeader(c *canvas, x, y, width int, wide bool, v view) int {
 		cx += w + gap
 	}
 
-	y += 5
+	y += 6
 	if !wide {
 		y += 3
 	}
@@ -622,7 +621,7 @@ func (a *App) drawSearch(c *canvas, x, y, width int, wide bool) int {
 func (a *App) drawFooter(c *canvas, x, y, width int) {
 	c.line(x, y, width, colBorder)
 	now := time.Now()
-	c.text(x, y+1, fmt.Sprintf("cutekit proxy ✿ %d", now.Year()), fg(colDim), width/3)
+	c.text(x, y+1, fmt.Sprintf("cutekit proxy ✿ %d · Discord: 77tess_", now.Year()), fg(colDim), width/3)
 	c.textCenter(x+width/3, y+1, width/3, "env: "+runtime.Version(), fg(colDim))
 	c.textRight(x+width, y+1, "updated "+now.Format("15:04:05"), fg(colDim))
 	c.grow(y + 3)

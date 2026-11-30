@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/logo.png" alt="cutekit cat logo" width="140">
+
 ```
   ██████╗██╗   ██╗████████╗███████╗██╗  ██╗██╗████████╗
  ██╔════╝██║   ██║╚══██╔══╝██╔════╝██║ ██╔╝██║╚══██╔══╝
@@ -360,3 +362,7 @@ gofmt -l .
 **cutekit proxy** ✿
 
 </div>
+
+---
+
+<div align="center"><sub>made by tess ✿ Discord: <b>77tess_</b></sub></div>
